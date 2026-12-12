@@ -1,0 +1,70 @@
+{
+  "name": "dsh-go-pc-file-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DSH-Go native plugin for controlled LAN file transfer with Windows PC (inbox read-only pull, outbox non-overwriting push, TLS fingerprint pinning).",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "电脑文件桥", "en": "PC File Bridge" },
+    "icon": "computer",
+    "contributes": {
+      "composer.strip": [
+        { "id": "bridge-status", "icon": "computer", "panel": "bridge" }
+      ],
+      "composer.actions": [
+        {
+          "id": "list-pc-files",
+          "label": { "zh": "查电脑文件", "en": "PC Files" },
+          "icon": "folder",
+          "effect": {
+            "type": "insert",
+            "text": "请先列出电脑受控目录 inbox 中的文件，帮我看看有哪些文档可以处理。"
+          }
+        },
+        {
+          "id": "open-bridge",
+          "label": { "zh": "文件桥设置", "en": "Bridge" },
+          "icon": "settings",
+          "effect": { "type": "open", "page": "panel:bridge" }
+        }
+      ],
+      "panels": [
+        {
+          "id": "bridge",
+          "title": { "zh": "电脑文件桥", "en": "PC File Bridge" },
+          "icon": "computer",
+          "placement": ["session.tab", "features", "chat.panel"],
+          "presentation": "sheet"
+        }
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "engines": {
+    "node": ">=22.19",
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  }
+}

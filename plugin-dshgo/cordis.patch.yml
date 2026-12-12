@@ -1,0 +1,6 @@
+# Applied when a profile selects this bundle:
+#   dsh plugin --profile web add /path/to/plugin-dshgo
+# A plain insert (id + name) mounts without a restart.
+- insert:
+    - id: dsh-go-pc-file-bridge
+      name: dsh-go-pc-file-bridge

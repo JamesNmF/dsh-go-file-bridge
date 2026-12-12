@@ -1,0 +1,8 @@
+"""DSH-Go LAN Controlled File Bridge (Windows)."""
+
+PROTOCOL_VERSION = 1
+BRIDGE_VERSION = "0.1.0"
+DEFAULT_PORT = 18443
+DEFAULT_MAX_FILE_BYTES = 50 * 1024 * 1024  # 50 MiB
+DEFAULT_ALLOWED_EXTENSIONS = (".xlsx", ".docx", ".csv")
+OPTIONAL_EXTENSIONS = (".pdf", ".txt")
